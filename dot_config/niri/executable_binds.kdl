@@ -1,5 +1,5 @@
 binds {
-    Mod+Return {spawn "foot"; }
+    Mod+Return {spawn-sh "footclient"; }
     Mod+P {spawn-sh "wmenu-run"; }
     Super+Alt+L {spawn "swaylock"; }
     
