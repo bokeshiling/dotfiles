@@ -11,29 +11,12 @@ include ${HOME}/.config/sway/modes
 include ${HOME}/.config/sway/rules
 include /etc/sway/config.d/*
 
-xwayland disabled
+xwayland disable
 
 seat seat0 {
     hide_cursor 3000
     hide_cursor when-typing enable
 }
-
-### Idle configuration
-#
-# Example configuration:
-#
-# exec swayidle -w \
-#          timeout 300 'swaylock -f -c 000000' \
-#          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-#          before-sleep 'swaylock -f -c 000000'
-#
-# This will lock your screen after 300 seconds of inactivity, then turn off
-# your displays after another 300 seconds, and turn your screens back on when
-# resumed. It will also lock your screen before your computer goes to sleep.
-
-### Input configuration
-# You can also configure each device individually.
-# Read `man 5 sway-input` for more information about this section.
 
 # class                 border   backgr   text     indicator child_border
 client.focused          $color14 $color14 $colorbg $colorbg  $color14

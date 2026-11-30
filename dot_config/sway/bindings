@@ -1,7 +1,6 @@
 # vim:ft=swayconfig
 # .config/sway/bindings
 
-# Logo key. Use Mod1 for Alt.
 set $mod Mod4
 set $term "footclient"
 set $menu "${HOME}/.local/bin/wmenu-run-color"
@@ -17,6 +16,7 @@ bindsym $mod+v      exec "$term -T \"Floating_Term\" -o colors.alpha=0.9 abduco 
 bindsym $mod+q      kill
 bindsym $mod+p      exec $menu
 bindsym $mod+b      exec "swaymsg bar mode toggle"
+bindsym $mod+r      exec $term yazi
 
 bindsym $mod+Shift+r reload
 # bindsym $mod+Shift+q exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
@@ -26,24 +26,18 @@ bindsym $mod+Shift+w exec "waylock -init-color 0x000000 -input-color 0x005577 -f
 bindsym $mod+Shift+e exec "${HOME}/.local/bin/hibe"
 bindsym $mod+Shift+i exec "${HOME}/.local/bin/mag"
 
-bindsym --release Caps_Lock exec "if [ $(cat /sys/class/leds/input*::capslock/brightness | head -1) = 0 ]; then notify-send -r 195 -t 1100 'Not Capslock'; else notify-send -r 195 -t 1100 'Capslock'; fi"
+bindsym --release Caps_Lock exec "if [ $(cat /sys/class/leds/input*::capslock/brightness | head -1) = 0 ]; then notify-send -r 195 -t 1100 'CapsLock '; else notify-send -r 195 -t 1100 'CapsLock '; fi"
 
-# 输入法
+# 输入法切换
 bindsym Control+space  exec "fcitx5-remote -t"
-
-# Drag floating windows by holding down $mod and left mouse button.
-# Resize them with right mouse button + $mod.
-# Despite the name, also works for non-floating windows.
-# Change normal to inverse to use left mouse button for resizing and right
-# mouse button for dragging.
-
-bindsym $mod+z splith
-bindsym $mod+x splitv
 
 # Switch the current container between different layout styles
 bindsym $mod+t layout toggle tabbed split
 bindsym $mod+s layout toggle stacking split
 bindsym $mod+u layout toggle split
+
+bindsym $mod+z splith
+bindsym $mod+x splitv
 
 # Toggle the current focus between tiling and floating mode
 bindsym $mod+space floating toggle
@@ -74,19 +68,6 @@ bindsym $mod+apostrophe workspace next_on_output
 bindsym $mod+semicolon workspace prev_on_output
 bindsym $mod+Shift+apostrophe move container+workspace next_on_output
 bindsym $mod+Shift+semicolon move container+workspace prev_on_output
-
-#
-# Scratchpad:
-#
-    # Sway has a "scratchpad", which is a bag of holding for windows.
-    # You can send windows there and get them back later.
-
-    # Move the currently focused window to the scratchpad
-#    bindsym $mod+Shift+minus move scratchpad
-
-    # Show the next scratchpad window or hide the focused scratchpad window.
-    # If there are multiple scratchpad windows, this command cycles through them.
-#    bindsym $mod+minus scratchpad show
 
 # 屏幕截图
 bindsym $mod+y         exec "${HOME}/.local/bin/shoot"
@@ -168,8 +149,6 @@ bindsym $mod+Shift+7 move container to workspace number 7
 bindsym $mod+Shift+8 move container to workspace number 8
 bindsym $mod+Shift+9 move container to workspace number 9
 bindsym $mod+Shift+0 move container to workspace number 10
-# Note: workspaces can have any name you want, not just numbers.
-# We just use 1-10 as the default.
 
 # volume
 bindsym $mod+minus       exec "${HOME}/.local/bin/audio sink --minus10"
@@ -209,3 +188,14 @@ bindsym --locked XF86AudioStop exec playerctl stop
 # Special keys to adjust brightness via brightnessctl
 bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
 bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+
+## mimic maximize
+#for_window [title="_placeholder_window1"] mark "_placeholder_window1" , border pixel 0
+#for_window [title="_placeholder_window2"] mark "_placeholder_window2" , border pixel 0
+#assign [title="_placeholder_window1"] workspace -
+#assign [title="_placeholder_window2"] workspace =
+#workspace - output DP-1
+#workspace = output eDP-1
+## use i3blocks as a GUI crontab to execute swaymaxd
+#bindsym $mod+grave exec "${HOME}/.local/bin/swaymaxd"
+#bindsym $mod+m exec "${HOME}/.local/bin/swaymax"

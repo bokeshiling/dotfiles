@@ -21,6 +21,8 @@ hl.bind(mainMod .. " + SHIFT + E",
         action = "toggle",
     })
 )
+--
+hl.bind(mainMod .. " + CONTROL + SPACE", hl.dsp.exec_cmd("fcitx5-remote -t"))
 
 -- 焦点切换
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
@@ -92,23 +94,42 @@ hl.bind("SUPER + Tab", function()
     -- Bring it to the top
     hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
 end)
-
-hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd("shoot"))
 --
-hl.bind(mainMod .. " + Minus", hl.dsp.exec_cmd("audio sink --minus10"))
-hl.bind(mainMod .. " + Equal", hl.dsp.exec_cmd("audio sink --plus10"))
-hl.bind(mainMod .. " + SHIFT + Minus", hl.dsp.exec_cmd("audio sink --minus"))
-hl.bind(mainMod .. " + SHIFT + Equal", hl.dsp.exec_cmd("audio sink --plus"))
-hl.bind(mainMod .. " + Backspace", hl.dsp.exec_cmd("audio sink --mute"))
+hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd("${HOME}/.local/bin/shoot"))
+hl.bind(mainMod .. " + SHIFT + Y", hl.dsp.exec_cmd("${HOME}/.local/bin/shoot --geo"))
+hl.bind(mainMod .. " + CONTROL + Y", hl.dsp.exec_cmd("${HOME}/.local/bin/shoot --all"))
+--
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("${HOME}/.local/bin/clip"))
+hl.bind(mainMod .. " + CONTROL + C", hl.dsp.exec_cmd("${HOME}/.local/bin/clip --wipe"))
+--
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("${HOME}/.local/bin/address"))
+hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("${HOME}/.local/bin/address --record"))
+hl.bind(mainMod .. " + CONTROL + A", hl.dsp.exec_cmd("${HOME}/.local/bin/address --multi"))
+--
+hl.bind(mainMod .. " + CONTROL + SPACE", hl.dsp.exec_cmd("${HOME}/.local/bin/lsmus"))
+hl.bind(mainMod .. " + CONTROL + P", hl.dsp.exec_cmd("mpc prev"))
+hl.bind(mainMod .. " + CONTROL + N", hl.dsp.exec_cmd("mpc next"))
+--
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("dunstctl history-pop"))
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("dunstctl close"))
+hl.bind(mainMod .. " + SHIFT + CONTROL + N", hl.dsp.exec_cmd("dunstctl close-all"))
+--
+hl.bind(mainMod .. " + CONTROL + S", hl.dsp.exec_cmd("${HOME}/.local/bin/wsk"))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("pgrep gammastep && killall gammastep || gammastep -O 5000"))
+--
+hl.bind(mainMod .. " + Minus", hl.dsp.exec_cmd("${HOME}/.local/bin/audio sink --minus10"))
+hl.bind(mainMod .. " + Equal", hl.dsp.exec_cmd("${HOME}/.local/bin/audio sink --plus10"))
+hl.bind(mainMod .. " + SHIFT + Minus", hl.dsp.exec_cmd("${HOME}/.local/bin/audio sink --minus"))
+hl.bind(mainMod .. " + SHIFT + Equal", hl.dsp.exec_cmd("${HOME}/.local/bin/audio sink --plus"))
+hl.bind(mainMod .. " + Backspace", hl.dsp.exec_cmd("${HOME}/.local/bin/audio sink --mute"))
 
-
-hl.bind(mainMod .. " + CONTROL + Minus", hl.dsp.exec_cmd("audio source --minus10"))
-hl.bind(mainMod .. " + CONTROL + Equal", hl.dsp.exec_cmd("audio source --plus10"))
-hl.bind(mainMod .. " + CONTROL + SHIFT + Minus", hl.dsp.exec_cmd("audio source --minus"))
-hl.bind(mainMod .. " + CONTROL + SHIFT + Equal", hl.dsp.exec_cmd("audio source --plus"))
-hl.bind(mainMod .. " + CONTROL + Backspace", hl.dsp.exec_cmd("audio source --mute"))
-hl.bind(mainMod .. " + Bracketleft", hl.dsp.exec_cmd("bright --minus10"))
-hl.bind(mainMod .. " + Bracketright", hl.dsp.exec_cmd("bright --plus10"))
-hl.bind(mainMod .. " + SHIFT + Bracketleft", hl.dsp.exec_cmd("bright --minus"))
-hl.bind(mainMod .. " + SHIFT + Bracketright", hl.dsp.exec_cmd("bright --plus"))
-hl.bind(mainMod .. " + SHIFT + Bracketleft", hl.dsp.exec_cmd("bright --minus"))
+hl.bind(mainMod .. " + CONTROL + Minus", hl.dsp.exec_cmd("${HOME}/.local/bin/audio source --minus10"))
+hl.bind(mainMod .. " + CONTROL + Equal", hl.dsp.exec_cmd("${HOME}/.local/bin/audio source --plus10"))
+hl.bind(mainMod .. " + CONTROL + SHIFT + Minus", hl.dsp.exec_cmd("${HOME}/.local/bin/audio source --minus"))
+hl.bind(mainMod .. " + CONTROL + SHIFT + Equal", hl.dsp.exec_cmd("${HOME}/.local/bin/audio source --plus"))
+hl.bind(mainMod .. " + CONTROL + Backspace", hl.dsp.exec_cmd("${HOME}/.local/bin/audio source --mute"))
+hl.bind(mainMod .. " + Bracketleft", hl.dsp.exec_cmd("${HOME}/.local/bin/bright --minus10"))
+hl.bind(mainMod .. " + Bracketright", hl.dsp.exec_cmd("${HOME}/.local/bin/bright --plus10"))
+hl.bind(mainMod .. " + SHIFT + Bracketleft", hl.dsp.exec_cmd("${HOME}/.local/bin/bright --minus"))
+hl.bind(mainMod .. " + SHIFT + Bracketright", hl.dsp.exec_cmd("${HOME}/.local/bin/bright --plus"))
+hl.bind(mainMod .. " + SHIFT + Bracketleft", hl.dsp.exec_cmd("${HOME}/.local/bin/bright --minus"))
