@@ -3,24 +3,37 @@ input {
         xkb {
             options "caps:swapescape"
         }
-        repeat-delay 250
-        repeat-rate 35
+        repeat-delay 200
+        repeat-rate 30
+        track-layout "global"
     }
     touchpad {
         tap
-        dwt
-        dwtp
+        dwt // disable-when-typing
+        dwtp // disable-when-trackpointing
+        drag true
+        drag-lock
+        tap-button-map "left-right-middle"
+        click-method "clickfinger"
+        natural-scroll
+        accel-speed 0.2
+        accel-profile "flat"
     }
-    mouse {}
-    trackpoint {
+    mouse {
         natural-scroll
         accel-speed 0.2
         accel-profile "flat"
         scroll-method "on-button-down"
-        scroll-button 273
+        scroll-button 274
         scroll-button-lock
-        middle-emulation
+    }
+    trackpoint {
+        accel-speed 0.2
+        accel-profile "flat"
+        scroll-method "on-button-down"
+        scroll-button 274
     }
     warp-mouse-to-focus
     focus-follows-mouse max-scroll-amount="0%"
+    workspace-auto-back-and-forth
 }

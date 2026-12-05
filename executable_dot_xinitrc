@@ -4,7 +4,7 @@ wm=${1:-dwm}
 
 autostart() {
     xrandr -s 1366x768
-    xwallpaper --zoom ${HOME}/.local/share/wallpaper.png &
+    xwallpaper --zoom ${HOME}/.local/share/wallpaper &
     picom &
     ${HOME}/.local/bin/lucia -d &
     ${HOME}/.local/bin/mbs-cron &
@@ -46,5 +46,11 @@ case "$wm" in
         damblocks-mpdd &
         damblocks --xsetroot &
         exec ssh-agent dwm
+        ;;
+    bspwm)
+        exec ssh-agent bspwm
+        ;;
+    i3)
+        exec ssh-agent i3
         ;;
 esac

@@ -267,6 +267,6 @@ hl.window_rule({
 
 require("config/monitor")
 require("config/scrolling")
-require("config/general")
+-- require("config/general")
 require("config/input")
 require("config/autostart")

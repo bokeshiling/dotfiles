@@ -1,8 +1,9 @@
 local mainMod  = "SUPER"
-local terminal = "foot"
-local menu     = "wmenu-run"
+local terminal = "footclient"
+local menu     = "${HOME}/.local/bin/wmenu-run-color"
+local wmenu    = "${HOME}/.local/bin/wmenu-color"
 
-hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(menu))
 
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())

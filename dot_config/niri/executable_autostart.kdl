@@ -1,5 +1,7 @@
 spawn-sh-at-startup "killall -q mpc; ${HOME}/.local/bin/damblocks-mpdd"
 
+spawn-sh-at-startup "swaybg -i ${HOME}/.local/share/wallpaper -m fill"
+
 spawn-sh-at-startup "${HOME}/.local/bin/foots"
 
 spawn-sh-at-startup "${HOME}/.local/bin/lucia -d"

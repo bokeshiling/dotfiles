@@ -4,18 +4,50 @@ include "autostart.kdl"
 include optional=true "output.kdl"
 include optional=true "input.kdl"
 include optional=true "animations.kdl"
-//include optional=true "layout.kdl"
+include optional=true "layout.kdl"
 include "colors.kdl"
 
 screenshot-path "~/tmp/screenshots/Niri-screenshots/%Y-%m-%d %H-%M-%S.png"
 
+prefer-no-csd
+
 //environment {}
 
-//cursor {}
+cursor {
+    hide-when-typing
+    hide-after-inactive-ms 1000
+}
 
-//overviem {}
+overview {
+    zoom 0.5
+    backdrop-color "#262626"
 
-prefer-no-csd
+    workspace-shadow {
+        // off
+        softness 40
+        spread 10
+        offset x=0 y=10
+        color "#00000050"
+    }
+}
+
+xwayland-satellite {
+    // off
+    path "xwayland-satellite"
+}
+
+hotkey-overlay {
+    skip-at-startup
+    hide-not-bound
+}
+
+blur {
+    // off
+    passes 3
+    offset 3.0
+    noise 0.02
+    saturation 1.5
+}
 
 //-grid-overview {
     // column 和 column 的间距
